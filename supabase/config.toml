@@ -1,0 +1,5 @@
+[functions.download-apk]
+verify_jwt = false
+
+[functions.send-enquiry-reply]
+verify_jwt = true

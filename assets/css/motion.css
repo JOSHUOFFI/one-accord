@@ -1,0 +1,18 @@
+/* Motion is progressive enhancement: the base site stays visible without GSAP. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:oa-page-out .18s ease both}
+::view-transition-new(root){animation:oa-page-in .24s ease both}
+@keyframes oa-page-out{to{opacity:0;transform:translateY(-5px)}}
+@keyframes oa-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.hero-word{display:inline-block;will-change:transform,opacity}
+.intro-layer{position:fixed;z-index:1000;inset:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;will-change:opacity}
+.intro-layer .mark{opacity:0}.intro-wordmark{font:800 21px Manrope,sans-serif;letter-spacing:-.06em;opacity:0}.intro-line{position:absolute;width:90px;height:1px;background:var(--gold);top:calc(50% + 31px);transform-origin:center;will-change:transform}
+.hero .phones{perspective:1100px;transform-style:preserve-3d;will-change:transform}.hero .phone{backface-visibility:hidden;will-change:transform,opacity}
+.hero .event-art{overflow:hidden}.hero .event-art:after{content:"";position:absolute;inset:-20% auto -20% -50%;width:34%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#fff5,transparent);opacity:0;transition:transform .7s ease,opacity .3s ease}.hero .phone:hover .event-art:after{transform:translateX(450%) rotate(18deg);opacity:1}
+.pass .qr{position:relative;overflow:hidden}.pass .qr:after{content:"";position:absolute;left:-4px;right:-4px;top:var(--scan-progress,0%);height:2px;background:var(--gold);box-shadow:0 0 8px var(--gold);opacity:.9}
+.feature,.art-panel,.ad-slot,.stat,.panel,.table-panel{transition:box-shadow .3s ease,border-color .3s ease}.feature:hover{border-color:#C9A45C}.ad-slot[data-enabled="true"] a{display:block;overflow:hidden;border-radius:12px}.ad-slot[data-enabled="true"] img{transition:transform .5s cubic-bezier(.2,.75,.2,1)}.ad-slot[data-enabled="true"] a:hover img{transform:scale(1.015)}
+.nav a,.tag{transition:color .2s ease}.btn{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,background-color .24s ease}.btn:focus-visible,.nav a:focus-visible,.tag:focus-visible,.menu:focus-visible,.faq-q:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.btn:active{transform:scale(.985)}
+.faq-a{overflow:hidden}.form input,.form textarea,.form select,.auth-card input,.record-form input,.record-form textarea,.record-form select{transition:border-color .2s ease,box-shadow .2s ease}.form input:focus,.form textarea:focus,.form select:focus{box-shadow:0 0 0 4px #25252518}
+.admin-body .stat:hover,.admin-body .panel:hover{box-shadow:0 14px 38px #1010100d}.admin-body .small-btn,.admin-body .primary-btn,.admin-body .sidebar nav button{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease}.admin-body .small-btn:active,.admin-body .primary-btn:active{transform:scale(.98)}
+@media(max-width:800px){.hero .phones{will-change:auto}.hero .phone{will-change:auto}.hero .event-art:after{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}::view-transition-old(root),::view-transition-new(root){animation:none}.hero-word,.intro-layer,.intro-line{will-change:auto}.pass .qr:after{display:none}}
