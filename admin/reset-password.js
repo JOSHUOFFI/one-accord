@@ -1,0 +1,3 @@
+import {supabase} from '../assets/js/supabase-client.js';
+const form=document.querySelector('#reset-form'),status=document.querySelector('.admin-status');
+form.onsubmit=async e=>{e.preventDefault();if(!supabase){status.textContent='Supabase configuration is missing.';return}const d=new FormData(form);if(d.get('password')!==d.get('confirm')){status.textContent='The passwords do not match.';return}const b=form.querySelector('button');b.disabled=true;try{const {error}=await supabase.auth.updateUser({password:d.get('password')});if(error)throw error;status.textContent='Password updated. Return to sign in.';form.reset()}catch(err){status.textContent=err.message||'Password could not be updated.'}finally{b.disabled=false}};
