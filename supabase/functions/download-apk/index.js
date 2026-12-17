@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 Deno.serve(async req=>{
- const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'apikey, content-type','Access-Control-Allow-Methods':'GET, OPTIONS','Content-Type':'application/json'};
+ const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Max-Age':'86400','Vary':'Origin','Content-Type':'application/json'};
  if(req.method==='OPTIONS')return new Response('ok',{headers});
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
  if(req.method!=='GET')return json({error:'Method not allowed'},405);
